@@ -12,6 +12,8 @@ export default function App() {
     localStorage.getItem("charity") || "Help Children"
   );
 
+  const [page, setPage] = useState("home");
+
   // Save scores
   useEffect(() => {
     localStorage.setItem("scores", JSON.stringify(scores));
@@ -43,7 +45,7 @@ export default function App() {
     let newScores = [...scores, Number(inputScore)];
 
     if (newScores.length > 5) {
-      newScores.shift(); // remove oldest
+      newScores.shift();
     }
 
     setScores(newScores);
@@ -66,7 +68,7 @@ export default function App() {
     alert(`Draw: ${draw.join(", ")}\nMatches: ${matches}\n${result}`);
   };
 
-  // LOGIN UI
+  // LOGIN PAGE
   if (!user) {
     return (
       <div style={{ padding: 40, fontFamily: "Arial" }}>
@@ -82,6 +84,21 @@ export default function App() {
     );
   }
 
+  // ADMIN PANEL
+  if (page === "admin") {
+    return (
+      <div style={{ padding: 40, fontFamily: "Arial" }}>
+        <h1>🔐 Admin Panel</h1>
+
+        <p><b>User:</b> {user}</p>
+        <p><b>Total Scores:</b> {scores.length}</p>
+        <p><b>Selected Charity:</b> {charity}</p>
+
+        <button onClick={() => setPage("home")}>⬅ Back to Home</button>
+      </div>
+    );
+  }
+
   // MAIN DASHBOARD
   return (
     <div style={{ padding: 40, fontFamily: "Arial" }}>
@@ -89,6 +106,11 @@ export default function App() {
 
       <h3>Welcome {user}</h3>
       <button onClick={logout}>Logout</button>
+
+      <hr />
+
+      <button onClick={() => setPage("home")}>Home</button>
+      <button onClick={() => setPage("admin")}>Admin Panel</button>
 
       <hr />
 
